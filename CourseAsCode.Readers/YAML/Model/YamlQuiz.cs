@@ -5,8 +5,8 @@ namespace CourseAsCode.Readers.YAML.Model
 {
     public class YamlQuiz : YamlActivity
     {
-        public DateTime OpeningTime { get; set; }
-        public DateTime ClosingTime { get; set; }
+        public DateTime? OpeningTime { get; set; } = QuizDefaults.DEFAULT_OPEN_TIME;
+        public DateTime? ClosingTime { get; set; } = QuizDefaults.DEFAULT_CLOSE_TIME;
         public int TimeLimit { get; set; } = QuizDefaults.DEFAULT_TIME_LIMIT;
         public TimeExpiryHandle TimeExpiryHandling { get; set; } = QuizDefaults.DEFAULT_TIME_EXPIRY_HANDLING;
         public int AllowedAttempts { get; set; } = QuizDefaults.DEFAULT_ALLOWED_ATTEMPTS;
