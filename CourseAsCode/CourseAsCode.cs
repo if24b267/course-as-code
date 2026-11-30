@@ -18,6 +18,12 @@ namespace CourseAsCode
 
         static void Main(string?[] args)
         {
+            // Log levels must be set first, so that all following log messages respect them
+            if (!ConfigureLogging(args))
+            {
+                return;
+            }
+
             _logger.Debug("Starting CourseAsCode...");
             string? inputPath = null;
             string? outputPath = null;
@@ -95,6 +101,16 @@ namespace CourseAsCode
                         // Shorthand for --deploy with automatic container detection
                         _logger.Debug("Upload to Moodle requested");
                         deployConfig = new DeployConfig();
+                        break;
+                    case "--log-level":
+                    case "--log-file-level":
+                        i++; // value was already validated and applied in ConfigureLogging
+                        break;
+                    case "-v":
+                    case "--verbose":
+                    case "-q":
+                    case "--quiet":
+                        // already applied in ConfigureLogging
                         break;
                     case "-h":
                     case "--help":
@@ -189,6 +205,95 @@ namespace CourseAsCode
             }
         }
 
+        private static readonly string[] LogLevelNames = { "Trace", "Debug", "Info", "Warn", "Error", "Fatal", "Off" };
+
+        /// <summary>
+        /// Reads the log options (--log-level, --log-file-level, -v, -q) and applies them to NLog.
+        /// Defaults (see NLog.config): console = Info, log file = Trace (everything).
+        /// </summary>
+        /// <returns>false if an option is invalid (error message was already printed).</returns>
+        private static bool ConfigureLogging(string?[] args)
+        {
+            var consoleLevel = "Info";
+            var fileLevel = "Trace";
+
+            for (var i = 0; i < args.Length; i++)
+            {
+                switch (args[i])
+                {
+                    case "--log-level":
+                    case "--log-file-level":
+                        if (i + 1 >= args.Length || !TryParseLogLevel(args[i + 1], out var level))
+                        {
+                            Console.WriteLine($"Error: Missing or invalid value for {args[i]}. Allowed: {string.Join(", ", LogLevelNames)}.");
+                            return false;
+                        }
+
+                        if (args[i] == "--log-level")
+                        {
+                            consoleLevel = level;
+                        }
+                        else
+                        {
+                            fileLevel = level;
+                        }
+
+                        i++;
+                        break;
+                    case "-v":
+                    case "--verbose":
+                        consoleLevel = "Debug";
+                        break;
+                    case "-q":
+                    case "--quiet":
+                        consoleLevel = "Error";
+                        break;
+                    case "-i":
+                    case "-o":
+                    case "-f":
+                    case "--deploy":
+                        i++; // skip the value, it could look like an option
+                        break;
+                }
+            }
+
+            ApplyLogLevels(consoleLevel, fileLevel);
+            return true;
+        }
+
+        private static bool TryParseLogLevel(string? value, out string level)
+        {
+            level = string.Empty;
+            var normalized = value?.Trim().ToLowerInvariant();
+            if (normalized == "warning")
+            {
+                normalized = "warn";
+            }
+
+            var match = LogLevelNames.FirstOrDefault(n => string.Equals(n, normalized, StringComparison.OrdinalIgnoreCase));
+            if (match == null)
+            {
+                return false;
+            }
+
+            level = match;
+            return true;
+        }
+
+        private static void ApplyLogLevels(string consoleLevel, string fileLevel)
+        {
+            var config = LogManager.Configuration;
+            if (config == null)
+            {
+                return;
+            }
+
+            // NLog.config uses minlevel="${var:consoleLevel}" / "${var:fileLevel}"
+            config.Variables["consoleLevel"] = new NLog.Layouts.SimpleLayout(consoleLevel);
+            config.Variables["fileLevel"] = new NLog.Layouts.SimpleLayout(fileLevel);
+            LogManager.ReconfigExistingLoggers();
+        }
+
         private static string ResolvePath(string path)
         {
             var absolutePath = Path.GetFullPath(path);
@@ -208,6 +313,10 @@ namespace CourseAsCode
             Console.WriteLine("  -f <Format>           - Optional: The input format (currently only YAML is supported).");
             Console.WriteLine("  --deploy <Container>  - Optional: Restores the generated .mbz into the given Moodle Docker container.");
             Console.WriteLine("  -u or --upload        - Optional: Like --deploy, but detects the Moodle container automatically.");
+            Console.WriteLine("  --log-level <Level>   - Optional: Console log level (Trace, Debug, Info, Warn, Error, Fatal, Off). Default: Info.");
+            Console.WriteLine("  --log-file-level <Level> - Optional: Log file level (logs/app.log, same values). Default: Trace (everything).");
+            Console.WriteLine("  -v or --verbose       - Optional: Shortcut for --log-level Debug.");
+            Console.WriteLine("  -q or --quiet         - Optional: Shortcut for --log-level Error (only errors on the console).");
             Console.WriteLine("  -h or --help          - Optional: Displays this help message.");
         }
     }
