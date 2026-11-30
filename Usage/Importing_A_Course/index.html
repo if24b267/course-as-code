@@ -765,39 +765,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#complete-workflow-with-the-local-test-instance-windows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Complete workflow with the local test instance (Windows)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#log-output" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Log output
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2813,39 +2780,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#complete-workflow-with-the-local-test-instance-windows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Complete workflow with the local test instance (Windows)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#log-output" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Log output
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2955,115 +2889,6 @@
 <li>The restore runs synchronously and reports success via its exit code, independent of the <em>asynchronous backup/restore</em> setting.</li>
 </ul>
 <p>The trade-off: the Moodle instance must run in a Docker container reachable via <code>docker exec</code> (e.g. the local setup from <a href="../Moodle_Environment_Setup/">Moodle Environment Setup</a>). Remote Moodle servers are not supported.</p>
-<h3 id="complete-workflow-with-the-local-test-instance-windows">Complete workflow with the local test instance (Windows)</h3>
-<p>If you do not have a Moodle yet, the script <code>scripts/setup-test-moodle.ps1</code> starts a local test instance in Docker and prepares it for <code>--deploy</code>. You need Docker Desktop and the .NET SDK.</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># 1. Start and prepare the test Moodle (takes a few minutes the first time)</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="n">scripts</span><span class="p">\</span><span class="n">setup-test-moodle</span><span class="p">.</span><span class="n">ps1</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c"># 2. Build the example course and restore it into the instance</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">dotnet</span> <span class="n">run</span> <span class="p">-</span><span class="n">-project</span> <span class="n">CourseAsCode</span> <span class="p">--</span> <span class="n">-i</span> <span class="n">Documentation</span><span class="p">\</span><span class="n">exampleCourse</span> <span class="n">-o</span> <span class="n">C</span><span class="p">:\</span><span class="n">temp</span><span class="p">\</span><span class="n">out</span> <span class="p">-</span><span class="n">-deploy</span> <span class="n">course</span><span class="o">-as</span><span class="n">-code-moodle</span><span class="p">-</span><span class="n">1</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c"># 3. Open http://localhost, log in and check the new course</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c"># Reset everything to a clean state (deletes all Moodle data!)</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">docker</span> <span class="n">compose</span> <span class="n">down</span> <span class="n">-v</span>
-</span></code></pre></div>
-<p>What the script does:</p>
-<ol>
-<li>Starts Moodle and MariaDB with <code>docker compose up</code>.</li>
-<li>Waits until Moodle answers on <code>http://localhost</code> and the CLI scripts are available.</li>
-<li>Turns off asynchronous backup/restore, so the CLI restore runs synchronously.</li>
-<li>Creates a small dummy course (<code>DUMMY</code>). This is a workaround for the known issue that the first import into a completely empty instance fails (see <a href="../../Development/Known_Issues/">Known Issues</a>).</li>
-</ol>
-<p>This test instance is only meant for development. Its default settings (e.g. the Moodle default login) must never be used for a real instance. More background: <a href="../Moodle_Environment_Setup/">Moodle Environment Setup</a>.</p>
-<h3 id="log-output">Log output</h3>
-<p>CourseAsCode writes its log to two places, and each has its own level:</p>
-<table>
-<thead>
-<tr>
-<th>Target</th>
-<th>Default level</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Console</td>
-<td><code>Info</code></td>
-<td>Progress, warnings and errors</td>
-</tr>
-<tr>
-<td>Log file <code>logs/app.log</code> (next to the executable)</td>
-<td><code>Trace</code></td>
-<td>Everything; the file is overwritten on every start</td>
-</tr>
-</tbody>
-</table>
-<p>Both levels can be changed per run:</p>
-<table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--log-level &lt;Level&gt;</code></td>
-<td>Level for the console</td>
-</tr>
-<tr>
-<td><code>--log-file-level &lt;Level&gt;</code></td>
-<td>Level for the log file</td>
-</tr>
-<tr>
-<td><code>-v</code>, <code>--verbose</code></td>
-<td>Shortcut for <code>--log-level Debug</code></td>
-</tr>
-<tr>
-<td><code>-q</code>, <code>--quiet</code></td>
-<td>Shortcut for <code>--log-level Error</code> (only errors on the console)</td>
-</tr>
-</tbody>
-</table>
-<p>Allowed levels, from most to least detailed: <code>Trace</code>, <code>Debug</code>, <code>Info</code>, <code>Warn</code>, <code>Error</code>, <code>Fatal</code>, <code>Off</code>.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Detailed output on the console while searching for a problem:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>CourseAsCode<span class="w"> </span>-i<span class="w"> </span>course<span class="w"> </span>-o<span class="w"> </span>output<span class="w"> </span>--deploy<span class="w"> </span>course-as-code-moodle-1<span class="w"> </span>-v
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Quiet console, but keep the complete log in the file (default for the file):</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>CourseAsCode<span class="w"> </span>-i<span class="w"> </span>course<span class="w"> </span>-o<span class="w"> </span>output<span class="w"> </span>--upload<span class="w"> </span>-q
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Console: only warnings and errors, file: only Debug and above:</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>CourseAsCode<span class="w"> </span>-i<span class="w"> </span>course<span class="w"> </span>-o<span class="w"> </span>output<span class="w"> </span>--log-level<span class="w"> </span>Warn<span class="w"> </span>--log-file-level<span class="w"> </span>Debug
-</span></code></pre></div>
-<p>The messages <code>DONE!</code> and <code>Moodle course restore succeeded!</code> are always printed, regardless of the log level. The default levels are defined in <code>CourseAsCode/NLog.config</code>.</p>
-<h3 id="troubleshooting">Troubleshooting</h3>
-<table>
-<thead>
-<tr>
-<th>Problem</th>
-<th>Cause and solution</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>No such container: moodle</code></td>
-<td>No Moodle container is running. Check with <code>docker ps</code> and start the instance (see the setup script above), or pass the correct name with <code>--deploy &lt;container&gt;</code>.</td>
-</tr>
-<tr>
-<td>The first import into a new instance fails</td>
-<td>Known issue for empty instances. The setup script avoids it by creating a dummy course. Without the script, create any course once manually.</td>
-</tr>
-<tr>
-<td>Deleting a course in Moodle fails with <code>Unable to acquire a lock for caching</code></td>
-<td>Files in <code>moodledata</code> belong to <code>root</code> instead of <code>daemon</code>. Fix: <code>docker exec course-as-code-moodle-1 chown -R daemon:daemon /bitnami/moodledata</code>, then <code>docker exec -u daemon course-as-code-moodle-1 php /bitnami/moodle/admin/cli/purge_caches.php</code>.</td>
-</tr>
-<tr>
-<td>Restore fails, the reason is unclear</td>
-<td>Run again with <code>-v</code> or look into <code>logs/app.log</code>.</td>
-</tr>
-</tbody>
-</table>
 <hr />
 <h2 id="manual-import-via-web-ui">Manual Import via Web UI</h2>
 <p>If you build without <code>--deploy</code>/<code>--upload</code>, you can manually upload the <code>.mbz</code> file through the Moodle browser interface:</p>
@@ -3073,7 +2898,7 @@
 <li>Drag and drop your <code>.mbz</code> file into the upload box and click <strong>Restore this course</strong>.</li>
 <li>Confirm the settings and select the destination category to finish the restore.</li>
 </ol>
-<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale=''><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-11-18'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-11-18T16:11:15+00:00'>2025-11-18</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-11-30'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-11-30T21:08:10+00:00'>2026-11-30</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_authors'></span><div class='author-group'><div class='avatar-wrapper' data-name='Davimalu' data-tippy-content data-tippy-raw='<a href="mailto:accounts@zeugner.dev">Davimalu</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='accounts@zeugner.dev' /></div><div class='avatar-wrapper' data-name='kinzl' data-tippy-content data-tippy-raw='<a href="mailto:kinzl.emil@eclipso.at">kinzl</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='kinzl.emil@eclipso.at' /></div><div class='avatar-wrapper' data-name='if25b206' data-tippy-content data-tippy-raw='<a href="mailto:if25b206@technikum-wien.at">if25b206</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='if25b206@technikum-wien.at' /></div><div class='avatar-wrapper' data-name='StefanVukmirovic' data-tippy-content data-tippy-raw='<a href="mailto:Stefan.Vukmirkovic@studierende.htl-donaustadt.at">StefanVukmirovic</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='Stefan.Vukmirkovic@studierende.htl-donaustadt.at' /></div></div></div></div></div>
+<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale=''><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-11-18'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-11-18T16:11:15+00:00'>2025-11-18</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-11-19'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-11-19T12:07:05+00:00'>2026-11-19</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_authors'></span><div class='author-group'><div class='avatar-wrapper' data-name='Davimalu' data-tippy-content data-tippy-raw='<a href="mailto:accounts@zeugner.dev">Davimalu</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='accounts@zeugner.dev' /></div><div class='avatar-wrapper' data-name='kinzl' data-tippy-content data-tippy-raw='<a href="mailto:kinzl.emil@eclipso.at">kinzl</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='kinzl.emil@eclipso.at' /></div><div class='avatar-wrapper' data-name='if25b206' data-tippy-content data-tippy-raw='<a href="mailto:if25b206@technikum-wien.at">if25b206</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='if25b206@technikum-wien.at' /></div></div></div></div></div>
 
 
 
