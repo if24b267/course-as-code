@@ -5,7 +5,6 @@ namespace CourseAsCode.Readers.YAML.Model
 {
     public class YamlAssignment : YamlActivity
     {
-        [Required]
         public string? Intro { get; set; }
         public FormattingFormat? AssignmentTextFormat { get; set; }
         public bool? AlwaysShowDescription { get; set; }
