@@ -57,15 +57,15 @@
     
       <link rel="stylesheet" href="../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/tippy.css">
-    
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/scale.css">
-    
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/material.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/material.css">
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/tippy.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/scale.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/tippy/backdrop.css">
     
@@ -2699,39 +2699,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#readable-course-content-markdown-and-gift-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Readable Course Content: Markdown and GIFT Files
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#readers-for-lesson-and-scheduler" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Readers for Lesson and Scheduler
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#deployment-to-remote-moodle-instances" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Deployment to Remote Moodle Instances
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2855,39 +2822,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#readable-course-content-markdown-and-gift-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Readable Course Content: Markdown and GIFT Files
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#readers-for-lesson-and-scheduler" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Readers for Lesson and Scheduler
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#deployment-to-remote-moodle-instances" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Deployment to Remote Moodle Instances
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2988,7 +2922,6 @@
 <div class="admonition abstract">
 <p class="admonition-title">Current Status</p>
 <p>The concept of <strong>Cascading Config</strong> and the use of sensible default values is already partially implemented in the current version of Course As Code. However, the implementation is inconsistent and incomplete in some places, which is why further work is required here.</p>
-<p>The current mechanism works as follows: when a YAML file is read, Course As Code looks for <code>defaults/default.yaml</code> and <code>defaults/default_&lt;type&gt;.yaml</code> in the folder of the file and in every parent folder up to the course folder, and merges them. Values from deeper folders override values from higher folders, and values written in the file itself override all defaults. The depth of the folder structure is not limited. A short description for course authors is available in <a href="../../Usage/Creating_A_Course/#6-defaults-for-many-activities-at-once">Creating a Course</a>.</p>
 </div>
 <h2 id="ux-improvements">UX Improvements</h2>
 <p>Although priority was already given to user-friendliness during the implementation of the Readers, some parameters and configuration files are not yet optimally designed, and some settings lack consistency across the entire application. A major factor in this regard is the usage of IDs. The current Reader implementation assigns internal IDs to many entities (e.g., activities, quiz questions, etc.). To link these elsewhere (e.g., a hyperlink to an activity, inclusion of a quiz question in a quiz), the user currently has to specify the entity's ID to establish the link.</p>
@@ -3000,18 +2933,7 @@
 <h2 id="support-for-multiple-moodle-versions">Support for Multiple Moodle Versions</h2>
 <p>Major Moodle versions (e.g. Moodle 4.X -&gt; 5.X) often introduce breaking changes that alter how backups are stored within a Moodle backup file (<code>.mbz</code>). For example, the internal storage method for Question Banks changed between Moodle 4.X and Moodle 5.X. Consequently, Course As Code must be adapted to function with Moodle 5.X; see <a href="../Known_Issues/#error-messages-during-imports-in-moodle-5x">"Error Messages During Imports in Moodle 5.X"</a> for further information.</p>
 <p>However, to ensure that adapting to the new format expected by Moodle 5.X (and following major versions) does not result in a loss of backward compatibility with Moodle 4.X or other earlier versions, Course As Code should allow the user to select the target Moodle version when generating the backup file.</p>
-<h2 id="readable-course-content-markdown-and-gift-files">Readable Course Content: Markdown and GIFT Files</h2>
-<p>Long texts (page content, descriptions, quiz questions) currently have to be written as very long strings with many escape characters inside the YAML files. This is hard to read and hard to maintain.</p>
-<p>Text and Media Areas can already take their text from a Markdown file (<code>ContentFilePath</code>). This approach is to be extended to more activity types and text fields. In addition, quiz questions should be writable in the GIFT format, which Moodle also uses, and be referenced from the YAML files. The YAML file then only contains a reference to the file instead of the text itself.</p>
-<div class="admonition abstract">
-<p class="admonition-title">Current Status</p>
-<p>Planned. Work on the concept starts in December 2026.</p>
-</div>
-<h2 id="readers-for-lesson-and-scheduler">Readers for Lesson and Scheduler</h2>
-<p>The data model and the Writers for the activities Lesson and Scheduler already exist, but Readers are missing, so they cannot be used yet. See <a href="../Known_Issues/#lesson-and-scheduler-cannot-be-read-yet">Known Issues</a>.</p>
-<h2 id="deployment-to-remote-moodle-instances">Deployment to Remote Moodle Instances</h2>
-<p><code>--deploy</code> and <code>--upload</code> work with a Moodle instance in a local Docker container only. To publish courses directly to a real, remote Moodle server, another way to restore the backup file is needed (for example via SSH or a Moodle plugin). Which approach is suitable still has to be evaluated, and it requires access to a Moodle instance that can be used for tests.</p>
-<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale=''><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-17'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-17T13:40:50+00:00'>2025-12-17</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-12-13'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-12-13T17:24:53+00:00'>2026-12-13</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_authors'></span><div class='author-group'><div class='avatar-wrapper' data-name='Davimalu' data-tippy-content data-tippy-raw='<a href="mailto:accounts@zeugner.dev">Davimalu</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='accounts@zeugner.dev' /></div><div class='avatar-wrapper' data-name='StefanVukmirovic' data-tippy-content data-tippy-raw='<a href="mailto:Stefan.Vukmirkovic@studierende.htl-donaustadt.at">StefanVukmirovic</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='Stefan.Vukmirkovic@studierende.htl-donaustadt.at' /></div></div></div></div></div>
+<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale=''><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-17'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-17T13:40:50+00:00'>2025-12-17</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-17'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2025-12-17T15:18:14+00:00'>2025-12-17</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Davimalu' data-tippy-content data-tippy-raw='<a href="mailto:accounts@zeugner.dev">Davimalu</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='accounts@zeugner.dev' /></div></div></div></div></div>
 
 
 
