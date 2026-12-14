@@ -45,10 +45,6 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://if24b267.github.io/course-as-code/Architecture/External_Content_Files/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
          <loc>https://if24b267.github.io/course-as-code/Architecture/Readers/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -82,6 +78,10 @@
     </url>
     <url>
          <loc>https://if24b267.github.io/course-as-code/Development/Roadmap/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://if24b267.github.io/course-as-code/Development/Writing_Reader_Tests/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
