@@ -67,6 +67,55 @@ Content:
         File.Copy(mdSourcePath, Path.Combine(TempDirectory, "intro.md"));
 
         // Act & Assert
+        // TODO: Finish Test
         Assert.Fail("Pending implementation of external Markdown support in YamlPageReader.");
+    }
+
+    [Test]
+    public void GiftParser_ValidGiftFile_parsesMultipleChoiceTrueFalseAndShortAnswer()
+    {
+        // Arrange
+        var giftPath = Path.Combine(_externalContentDir, "valid_quiz.gift");
+        var giftContent = File.ReadAllText(giftPath);
+
+        // Act & Assert
+        // TODO: Finish Test
+        Assert.Fail("Pending implementation of GIFT parser");
+    }
+
+    [Test]
+    public void GiftParser_UnclosedBracket_ThrowsException()
+    {
+        // Arrange
+        var giftPath = Path.Combine(_externalContentDir, "invalid_gift_unclosed_bracket.gift");
+        var giftContent = File.ReadAllText(giftPath);
+
+        // Act & Assert
+        // TODO: Finish Test
+        Assert.Fail("Pending implementation of GIFT parser");
+    }
+
+    [Test]
+    public void GiftParser_NoCorrectAnswer_ThrowsException()
+    {
+        // Arrange
+        var giftPath = Path.Combine(_externalContentDir, "invalid_gift_no_correct_answer.gift");
+        var giftContent = File.ReadAllText(giftPath);
+
+        // Act & Assert
+        // TODO: Finish Test
+        Assert.Fail("Pending implementation of GIFT parser");
+    }
+
+    [Test]
+    public void GiftParser_EmptyOrCommentOnlyFile_HandlesGracefullyOrThrows()
+    {
+        // Arrange
+        var giftPath = Path.Combine(_externalContentDir, "invalid_gift_empty.gift");
+        var giftContent = File.ReadAllText(giftPath);
+
+        // Act & Assert
+        // TODO: Finish Test
+        Assert.Fail("Pending implementation of GIFT parser");
     }
 }
