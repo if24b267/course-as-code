@@ -1,0 +1,17 @@
+// Valid GIFT sample file
+
+::Q1 Multiple Choice::
+What is the capital of Austria? {
+    =Vienna # Correct!
+    ~Graz # Incorrect
+    ~Linz # Incorrect
+}
+
+::Q2 True False::
+Course as Code generates Moodle backup (.mbz) files from YAML configurations. {T}
+
+::Q3 Short Answer::
+Which command downloads changes from a remote Git repository? {=git pull =pull}
+
+::Q4 Escaped Characters::
+Which character marks a correct answer in GIFT syntax? {=\=}
