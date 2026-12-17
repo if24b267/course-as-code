@@ -79,6 +79,7 @@ nav:
   - Architecture:
       - Overview: Architecture/index.md
       - Readers: Architecture/Readers.md
+      - External Content Files (Concept): Architecture/External_Content_Files.md
       - Internal Data Model:
         - Architecture/DataModel/index.md
         - General Concepts: Architecture/DataModel/Nomenclature.md
