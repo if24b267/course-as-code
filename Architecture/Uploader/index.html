@@ -1,0 +1,3658 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://if24b267.github.io/course-as-code/Architecture/Uploader/">
+      
+      
+        <link rel="prev" href="../Writer/">
+      
+      
+        <link rel="next" href="../../Activities/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Uploader & Deployment - Course as Code</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/mkdocs_puml/puml.css">
+    
+      <link rel="stylesheet" href="../../assets/mkdocs_puml/interaction.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/fonts/material-icons.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/backdrop.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/scale.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/light.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/tippy.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/core/core.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#uploader-deployment-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Course as Code" class="md-header__button md-logo" aria-label="Course as Code" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Course as Code
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Uploader & Deployment
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/if24b267/course-as-code" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    if24b267/course-as-code
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Usage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Activities/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Activities
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Grading/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Grading
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../YamlSchema/Config/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  YAML Schema
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../MoodleBackupFile/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Moodle Backup File (.mbz)
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Development/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Course as Code" class="md-nav__button md-logo" aria-label="Course as Code" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Course as Code
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/if24b267/course-as-code" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    if24b267/course-as-code
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Usage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Moodle_Environment_Setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodle Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Course_As_Code_Setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course As Code Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Creating_A_Course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Cascading_Defaults/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cascading YAML Defaults
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Exporting_A_Course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporting a Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Importing_A_Course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing a Course
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Usage/Local_End_to_End_Test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-End Testing (E2E)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Readers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../DataModel/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internal Data Model
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internal Data Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DataModel/Nomenclature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DataModel/Course_Nomenclature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course-specific Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DataModel/User_Nomenclature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-specific Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uploader & Deployment
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uploader & Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-overview-high-level-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Overview &amp; High-Level Concept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-component-design-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Component Design &amp; Interfaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Component Design &amp; Interfaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ideployer-deployconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IDeployer &amp; DeployConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imoodlecourserestorer-moodlephpcliuploader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMoodleCourseRestorer &amp; MoodlePhpCliUploader
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iprocessrunner-processrunner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IProcessRunner &amp; ProcessRunner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moodlerestoreresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MoodleRestoreResult
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-container-discovery-mechanism-resolvecontainernameasync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Container Discovery Mechanism (ResolveContainerNameAsync)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-execution-protocol-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Execution Protocol Step-by-Step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-architectural-decision-native-php-cli-vs-browser-ui-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Architectural Decision: Native PHP CLI vs. Browser UI Automation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Activities/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activities
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Activities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assignment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Activities/Assignment_Dev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment Developer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Activities/Assignment_User/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment User
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Activities/Moodle_File/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodle File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Activities/Text_and_Media_Area/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text and Media Area
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Activities/URL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    URL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Activities/Quiz/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quiz
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quiz
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Activities/Quiz/Question_Types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Question Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Activities/Quiz/Quiz_Architecture_and_Extensibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quiz Architecture & Developer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Grading/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grading
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Grading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Grading/Grade_Categories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grade Categories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Grading/Grade_Items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grade Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    YAML Schema
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    YAML Schema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Sections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../YamlSchema/Activities/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activities
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Activities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Choice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/File/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Folder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quiz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/TextMediaArea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text and Media Area
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Url/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    URL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Activities/Wiki/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wiki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../YamlSchema/Questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Question Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../MoodleBackupFile/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodle Backup File (.mbz)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Moodle Backup File (.mbz)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Base_Structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base Structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Activities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Choice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/File/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File (Resource)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Folder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Label/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Label (Text & Media Area)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quiz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/URL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    URL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/Activities/Wiki/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wiki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QuestionTypes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    QuestionTypes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/QuestionTypes/CodeRunner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CodeRunner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/QuestionTypes/Dropdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dropdown
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MoodleBackupFile/QuestionTypes/DragAndDropText/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Development/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Development/Platform_and_Tooling_Updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform, Uploader & Tooling Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Development/Writing_Reader_Tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing Reader Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Development/Roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Development/Known_Issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known Issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-overview-high-level-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Overview &amp; High-Level Concept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-component-design-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Component Design &amp; Interfaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Component Design &amp; Interfaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ideployer-deployconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IDeployer &amp; DeployConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imoodlecourserestorer-moodlephpcliuploader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMoodleCourseRestorer &amp; MoodlePhpCliUploader
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iprocessrunner-processrunner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IProcessRunner &amp; ProcessRunner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moodlerestoreresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MoodleRestoreResult
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-container-discovery-mechanism-resolvecontainernameasync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Container Discovery Mechanism (ResolveContainerNameAsync)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-execution-protocol-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Execution Protocol Step-by-Step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-architectural-decision-native-php-cli-vs-browser-ui-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Architectural Decision: Native PHP CLI vs. Browser UI Automation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="uploader-deployment-architecture">Uploader &amp; Deployment Architecture</h1>
+<p>The <strong>Uploader</strong> component (<code>CourseAsCode.Uploader</code>) is responsible for automatically deploying and restoring compiled Moodle backup files (<code>.mbz</code>) into a target Moodle environment.</p>
+<hr />
+<h2 id="1-overview-high-level-concept">1. Overview &amp; High-Level Concept</h2>
+<p>When CourseAsCode compiles YAML and Markdown course definitions, it outputs a compressed <code>.mbz</code> archive (a standard Moodle course backup). Rather than requiring the user to manually log in to the Moodle web interface and click through the multi-step restore wizard, the Uploader component automates this entirely via Moodle's native administrative Command-Line Interface (<code>admin/cli/restore_backup.php</code>).</p>
+<div class='puml-container'><div class="puml light" style=""><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" data-diagram-type="SEQUENCE" style="width:2108px;height:854px;background:#FFFFFF;" width="2108px" height="854px" viewBox="0 0 2108 854" zoomAndPan="magnify" preserveAspectRatio="xMidYMid meet" contentStyleType="text/css" class="diagram"><?plantuml 1.2026.11beta1?><defs/><g font-family="sans-serif" lengthAdjust="spacing"><rect x="8" y="8" width="2087.005" height="74.844" fill="#FFC" style="stroke:#FD8;stroke-width:3;" rx="2.5" ry="2.5"/><text x="15" y="18.641" fill="#000" font-size="10" textLength="373.271" font-family="monospace">'skinparam ParticipantPadding' is ignored: use a style instead</text><text x="15" y="30.281" fill="#000" font-size="10" textLength="42.144" font-family="monospace">&lt;style&gt;</text><text x="15" y="41.922" fill="#000" font-size="10" textLength="78.267" font-family="monospace">participant {</text><text x="27.041" y="53.563" fill="#000" font-size="10" textLength="60.205" font-family="monospace">Padding 10</text><text x="15" y="65.203" fill="#000" font-size="10" font-family="monospace">}</text><text x="15" y="76.844" fill="#000" font-size="10" textLength="48.164" font-family="monospace">&lt;/style&gt;</text><g class="participant-lifeline" data-qualified-name="User" data-entity-uid="part1" id="part1-lifeline" data-source-line="5"><g><title>User</title><rect x="25.455" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="28.955" y1="166.141" x2="28.955" y2="766.797" style="stroke:#5C5F77;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="CLI" data-entity-uid="part2" id="part2-lifeline" data-source-line="6"><g><title>CourseAsCode CLI</title><rect x="440.909" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="444.409" y1="166.141" x2="444.409" y2="766.797" style="stroke:#5C5F77;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Deployer" data-entity-uid="part3" id="part3-lifeline" data-source-line="7"><g><title>IDeployer</title><rect x="709.935" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="713.435" y1="166.141" x2="713.435" y2="766.797" style="stroke:#5C5F77;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Restorer" data-entity-uid="part4" id="part4-lifeline" data-source-line="8"><g><title>IMoodleCourseRestorer</title><rect x="1065.085" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="1068.585" y1="166.141" x2="1068.585" y2="766.797" style="stroke:#5C5F77;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Runner" data-entity-uid="part5" id="part5-lifeline" data-source-line="9"><g><title>IProcessRunner</title><rect x="1585.923" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="1589.423" y1="166.141" x2="1589.423" y2="766.797" style="stroke:#5C5F77;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Docker" data-entity-uid="part6" id="part6-lifeline" data-source-line="10"><g><title>Docker Daemon</title><rect x="1765.148" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="1768.648" y1="166.141" x2="1768.648" y2="766.797" style="stroke:#5C5F77;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Moodle" data-entity-uid="part7" id="part7-lifeline" data-source-line="11"><g><title>Moodle Container</title><rect x="2024.773" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="2028.273" y1="166.141" x2="2028.273" y2="766.797" style="stroke:#5C5F77;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant participant-head" data-qualified-name="User" data-entity-uid="part1" id="part1-head" data-source-line="5"><text x="10" y="162.839" fill="#4C4F69" font-size="14" textLength="31.91">User</text><ellipse cx="28.955" cy="98.344" rx="8" ry="8" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;"/><path d="M28.955,106.344 L28.955,133.344 M15.955,114.344 L41.955,114.344 M28.955,133.344 L15.955,148.344 M28.955,133.344 L41.955,148.344" style="stroke:#7287FD;stroke-width:0.5;" fill="none"/></g><g class="participant participant-head" data-qualified-name="CLI" data-entity-uid="part2" id="part2-head" data-source-line="6"><rect x="373.537" y="134.844" width="141.743" height="30.297" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="380.537" y="154.839" fill="#4C4F69" font-size="14" textLength="127.743">CourseAsCode CLI</text></g><g class="participant participant-head" data-qualified-name="Deployer" data-entity-uid="part3" id="part3-head" data-source-line="7"><rect x="643.978" y="118.547" width="138.913" height="46.594" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="679.675" y="138.542" fill="#4C4F69" font-size="14" textLength="67.519">IDeployer</text><text x="650.978" y="154.839" fill="#4C4F69" font-size="14" textLength="124.913">(MoodleDeployer)</text></g><g class="participant participant-head" data-qualified-name="Restorer" data-entity-uid="part4" id="part4-head" data-source-line="8"><rect x="977.233" y="118.547" width="182.704" height="46.594" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="986.875" y="138.542" fill="#4C4F69" font-size="14" textLength="163.42">IMoodleCourseRestorer</text><text x="984.233" y="154.839" fill="#4C4F69" font-size="14" textLength="168.704">(MoodlePhpCliUploader)</text></g><g class="participant participant-head" data-qualified-name="Runner" data-entity-uid="part5" id="part5-head" data-source-line="9"><rect x="1528.169" y="134.844" width="122.507" height="30.297" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1535.169" y="154.839" fill="#4C4F69" font-size="14" textLength="108.507">IProcessRunner</text></g><g class="participant participant-head" data-qualified-name="Docker" data-entity-uid="part6" id="part6-head" data-source-line="10"><rect x="1705.139" y="134.844" width="127.019" height="30.297" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1712.139" y="154.839" fill="#4C4F69" font-size="14" textLength="113.019">Docker Daemon</text></g><g class="participant participant-head" data-qualified-name="Moodle" data-entity-uid="part7" id="part7-head" data-source-line="11"><rect x="1959.542" y="118.547" width="137.464" height="46.594" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1966.542" y="138.542" fill="#4C4F69" font-size="14" textLength="123.464">Moodle Container</text><text x="1996.028" y="154.839" fill="#4C4F69" font-size="14" textLength="64.49">(PHP CLI)</text></g><g class="participant participant-tail" data-qualified-name="User" data-entity-uid="part1" id="part1-tail" data-source-line="5"><text x="10" y="779.792" fill="#4C4F69" font-size="14" textLength="31.91">User</text><ellipse cx="28.955" cy="791.594" rx="8" ry="8" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;"/><path d="M28.955,799.594 L28.955,826.594 M15.955,807.594 L41.955,807.594 M28.955,826.594 L15.955,841.594 M28.955,826.594 L41.955,841.594" style="stroke:#7287FD;stroke-width:0.5;" fill="none"/></g><g class="participant participant-tail" data-qualified-name="CLI" data-entity-uid="part2" id="part2-tail" data-source-line="6"><rect x="373.537" y="766.797" width="141.743" height="30.297" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="380.537" y="786.792" fill="#4C4F69" font-size="14" textLength="127.743">CourseAsCode CLI</text></g><g class="participant participant-tail" data-qualified-name="Deployer" data-entity-uid="part3" id="part3-tail" data-source-line="7"><rect x="643.978" y="766.797" width="138.913" height="46.594" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="679.675" y="786.792" fill="#4C4F69" font-size="14" textLength="67.519">IDeployer</text><text x="650.978" y="803.089" fill="#4C4F69" font-size="14" textLength="124.913">(MoodleDeployer)</text></g><g class="participant participant-tail" data-qualified-name="Restorer" data-entity-uid="part4" id="part4-tail" data-source-line="8"><rect x="977.233" y="766.797" width="182.704" height="46.594" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="986.875" y="786.792" fill="#4C4F69" font-size="14" textLength="163.42">IMoodleCourseRestorer</text><text x="984.233" y="803.089" fill="#4C4F69" font-size="14" textLength="168.704">(MoodlePhpCliUploader)</text></g><g class="participant participant-tail" data-qualified-name="Runner" data-entity-uid="part5" id="part5-tail" data-source-line="9"><rect x="1528.169" y="766.797" width="122.507" height="30.297" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1535.169" y="786.792" fill="#4C4F69" font-size="14" textLength="108.507">IProcessRunner</text></g><g class="participant participant-tail" data-qualified-name="Docker" data-entity-uid="part6" id="part6-tail" data-source-line="10"><rect x="1705.139" y="766.797" width="127.019" height="30.297" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1712.139" y="786.792" fill="#4C4F69" font-size="14" textLength="113.019">Docker Daemon</text></g><g class="participant participant-tail" data-qualified-name="Moodle" data-entity-uid="part7" id="part7-tail" data-source-line="11"><rect x="1959.542" y="766.797" width="137.464" height="46.594" fill="#E6E9EF" style="stroke:#7287FD;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1966.542" y="786.792" fill="#4C4F69" font-size="14" textLength="123.464">Moodle Container</text><text x="1996.028" y="803.089" fill="#4C4F69" font-size="14" textLength="64.49">(PHP CLI)</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg1" data-source-line="13"><polygon points="432.409,191.273,442.409,195.273,432.409,199.273,436.409,195.273" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="28.955" y1="195.273" x2="438.409" y2="195.273" style="stroke:#5C5F77;stroke-width:1;"/><text x="35.955" y="190.208" fill="#4C4F69" font-size="13" textLength="214.392">CourseAsCode -i ... -o ... --upload</text></g><g class="message" data-entity-1="part2" data-entity-2="part3" id="msg2" data-source-line="14"><polygon points="701.435,220.406,711.435,224.406,701.435,228.406,705.435,224.406" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="444.409" y1="224.406" x2="707.435" y2="224.406" style="stroke:#5C5F77;stroke-width:1;"/><text x="451.409" y="219.34" fill="#4C4F69" font-size="13" textLength="245.026">DeployAsync(mbzPath, deployConfig)</text></g><g class="message" data-entity-1="part3" data-entity-2="part4" id="msg3" data-source-line="15"><polygon points="1056.585,249.539,1066.585,253.539,1056.585,257.539,1060.585,253.539" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="713.435" y1="253.539" x2="1062.585" y2="253.539" style="stroke:#5C5F77;stroke-width:1;"/><text x="720.435" y="248.473" fill="#4C4F69" font-size="13" textLength="279.157">RestoreCourseAsync(mbzPath, categoryId)</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg4" data-source-line="17"><polygon points="1577.423,278.672,1587.423,282.672,1577.423,286.672,1581.423,282.672" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="282.672" x2="1583.423" y2="282.672" style="stroke:#5C5F77;stroke-width:1;"/><text x="1075.585" y="277.606" fill="#4C4F69" font-size="13" textLength="276.187">docker inspect / docker ps (find container)</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg5" data-source-line="18"><polygon points="1756.648,307.805,1766.648,311.805,1756.648,315.805,1760.648,311.805" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="311.805" x2="1762.648" y2="311.805" style="stroke:#5C5F77;stroke-width:1;"/><text x="1596.423" y="306.739" fill="#4C4F69" font-size="13" textLength="149.913">inspect container state</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg6" data-source-line="19"><polygon points="1079.585,336.938,1069.585,340.938,1079.585,344.938,1075.585,340.938" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="340.938" x2="1767.648" y2="340.938" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="335.872" fill="#4C4F69" font-size="13" textLength="99.95">containerName</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg7" data-source-line="21"><polygon points="1577.423,366.07,1587.423,370.07,1577.423,374.07,1581.423,370.07" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="370.07" x2="1583.423" y2="370.07" style="stroke:#5C5F77;stroke-width:1;"/><text x="1075.585" y="365.004" fill="#4C4F69" font-size="13" textLength="463.176">docker cp &lt;mbzPath&gt; &lt;container&gt;:/tmp/moodle_restore_&lt;guid&gt;.mbz</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg8" data-source-line="22"><polygon points="1756.648,395.203,1766.648,399.203,1756.648,403.203,1760.648,399.203" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="399.203" x2="1762.648" y2="399.203" style="stroke:#5C5F77;stroke-width:1;"/><text x="1596.423" y="394.137" fill="#4C4F69" font-size="13" textLength="137.89">copy file to container</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg9" data-source-line="23"><polygon points="1079.585,424.336,1069.585,428.336,1079.585,432.336,1075.585,428.336" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="428.336" x2="1767.648" y2="428.336" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="423.27" fill="#4C4F69" font-size="13" textLength="50.851">success</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg10" data-source-line="25"><polygon points="1577.423,453.469,1587.423,457.469,1577.423,461.469,1581.423,457.469" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="457.469" x2="1583.423" y2="457.469" style="stroke:#5C5F77;stroke-width:1;"/><text x="1075.585" y="452.403" fill="#4C4F69" font-size="13" textLength="328.986">docker exec &lt;container&gt; php restore_backup.php</text><text x="1408.704" y="452.403" fill="#4C4F69" font-size="13" textLength="43.088" text-decoration="line-through">file=...</text><text x="1455.924" y="452.403" fill="#4C4F69" font-size="13" textLength="88.48">categoryid=1</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg11" data-source-line="26"><polygon points="1756.648,482.602,1766.648,486.602,1756.648,490.602,1760.648,486.602" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="486.602" x2="1762.648" y2="486.602" style="stroke:#5C5F77;stroke-width:1;"/><text x="1596.423" y="481.536" fill="#4C4F69" font-size="13" textLength="155.226">run restore_backup.php</text></g><g class="message" data-entity-1="part6" data-entity-2="part7" id="msg12" data-source-line="27"><polygon points="2016.273,511.734,2026.273,515.734,2016.273,519.734,2020.273,515.734" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1768.648" y1="515.734" x2="2022.273" y2="515.734" style="stroke:#5C5F77;stroke-width:1;"/><text x="1775.648" y="510.668" fill="#4C4F69" font-size="13" textLength="102.813">execute restore</text></g><g class="message" data-entity-1="part7" data-entity-2="part6" id="msg13" data-source-line="28"><polygon points="1779.648,540.867,1769.648,544.867,1779.648,548.867,1775.648,544.867" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1773.648" y1="544.867" x2="2027.273" y2="544.867" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="1785.648" y="539.801" fill="#4C4F69" font-size="13" textLength="235.625">"Course id 33 restored successfully"</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg14" data-source-line="29"><polygon points="1079.585,570,1069.585,574,1079.585,578,1075.585,574" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="574" x2="1767.648" y2="574" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="568.934" fill="#4C4F69" font-size="13" textLength="126.344">stdout / exit code 0</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg15" data-source-line="31"><polygon points="1577.423,599.133,1587.423,603.133,1577.423,607.133,1581.423,603.133" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="603.133" x2="1583.423" y2="603.133" style="stroke:#5C5F77;stroke-width:1;"/><text x="1075.585" y="598.067" fill="#4C4F69" font-size="13" textLength="496.837">docker exec &lt;container&gt; rm -f /tmp/moodle_restore_&lt;guid&gt;.mbz (cleanup)</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg16" data-source-line="32"><polygon points="1756.648,628.266,1766.648,632.266,1756.648,636.266,1760.648,632.266" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="632.266" x2="1762.648" y2="632.266" style="stroke:#5C5F77;stroke-width:1;"/><text x="1596.423" y="627.2" fill="#4C4F69" font-size="13" textLength="111.725">remove temp file</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg17" data-source-line="33"><polygon points="1079.585,657.398,1069.585,661.398,1079.585,665.398,1075.585,661.398" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="661.398" x2="1767.648" y2="661.398" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="656.333" fill="#4C4F69" font-size="13" textLength="49.207">deleted</text></g><g class="message" data-entity-1="part4" data-entity-2="part3" id="msg18" data-source-line="35"><polygon points="724.435,686.531,714.435,690.531,724.435,694.531,720.435,690.531" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="718.435" y1="690.531" x2="1067.585" y2="690.531" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="730.435" y="685.465" fill="#4C4F69" font-size="13" textLength="331.151">MoodleRestoreResult(Success=true, CourseId=33)</text></g><g class="message" data-entity-1="part3" data-entity-2="part2" id="msg19" data-source-line="36"><polygon points="455.409,715.664,445.409,719.664,455.409,723.664,451.409,719.664" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="449.409" y1="719.664" x2="712.435" y2="719.664" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="461.409" y="714.598" fill="#4C4F69" font-size="13" textLength="137.935">MoodleRestoreResult</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg20" data-source-line="37"><polygon points="39.955,744.797,29.955,748.797,39.955,752.797,35.955,748.797" fill="#5C5F77" style="stroke:#5C5F77;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="33.955" y1="748.797" x2="443.409" y2="748.797" style="stroke:#5C5F77;stroke-width:1;stroke-dasharray:2,2;"/><text x="45.955" y="743.731" fill="#4C4F69" font-size="13" textLength="391.454">"Moodle course restore succeeded! Restored Course ID: 33"</text></g><?plantuml-src bLHDQ-Cm4BtxLqnpIg2sMt8pJQ2R73RiTZ5TUYi4LPh48hOazD4s--jNjgpKBjx2dYIFtfjvy-KhBcZj649bhJ95dclobXsvhToBCwYf51Q5pQXiyWT-gWYlVsZoYjRapOb9QlRADNNU46DHvxR21arEYLNAKSf5NXDhCNshkCMiHIRcn8KYcZJmJRwNX34kZd1xCx2NH5jEkIB23juJGgtKyEGr9Ue30REDTDhWlTb8dyJcvsu6nBJd6BNReghb6VMpc3z8oMgCXaL7Y5-VM04QGZoYyGe67ifARMh-v8c4HJyHzCbFgIL5OnwT4AW3iBkEOLj9JwXXIx2H8iZgB6DK20uRtnd2HQUd_5wsAGS9uJr9sb91kcuV2XXLAUMGPHcaCXofwr98FB35nr8K_UtUd0MTDoz_IcAhQs2TqKS_yECYYU2M67CluYq67V7zSE1HwlEEBP8aKZfwLv42MAW25qOXjP17Wp8mFt31WCRC5qdWTAexK76XNK1Wh8-OzBLDHpele5-amI_LK0LtVGfhkBlmraLk6vKtNSdtEl3tTqV7sJhp-0c1LAep7BZle9KV0gRr6Rz4Vco-L8RlI8UAG5KAef8NGazEPQqfJTkWgz3ns0JELhSJ6hKJ4ouk6jVzZ1LTS6SnWfD-DjE1htv1WJDOBYEGnTGEhgxFitzaRvbqxG3WEsyRwYVtvlzAeHj83_1rYs1EQoJ2gQbfqduJNtsdi55TpwQ5CgpH8Xjg6-rHg4h_w0zNs_dlaF_AQeVN_Nhks6gv7EvKtDu91s5RFQ1Ty-BoLw2Xs7sQeSh8a5r5kQoF1RjjuHio-mi0?></g></svg></div><div class="puml dark" style=""><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" data-diagram-type="SEQUENCE" style="width:2108px;height:854px;background:#303446;" width="2108px" height="854px" viewBox="0 0 2108 854" zoomAndPan="magnify" preserveAspectRatio="xMidYMid meet" contentStyleType="text/css" class="diagram"><?plantuml 1.2026.11beta1?><defs/><g font-family="sans-serif" lengthAdjust="spacing"><rect x="0" y="0" width="2108" height="854" fill="#303446" style="stroke:none;"/><rect x="8" y="8" width="2087.005" height="74.844" fill="#FFC" style="stroke:#FD8;stroke-width:3;" rx="2.5" ry="2.5"/><text x="15" y="18.641" fill="#000" font-size="10" textLength="373.271" font-family="monospace">'skinparam ParticipantPadding' is ignored: use a style instead</text><text x="15" y="30.281" fill="#000" font-size="10" textLength="42.144" font-family="monospace">&lt;style&gt;</text><text x="15" y="41.922" fill="#000" font-size="10" textLength="78.267" font-family="monospace">participant {</text><text x="27.041" y="53.563" fill="#000" font-size="10" textLength="60.205" font-family="monospace">Padding 10</text><text x="15" y="65.203" fill="#000" font-size="10" font-family="monospace">}</text><text x="15" y="76.844" fill="#000" font-size="10" textLength="48.164" font-family="monospace">&lt;/style&gt;</text><g class="participant-lifeline" data-qualified-name="User" data-entity-uid="part1" id="part1-lifeline" data-source-line="5"><g><title>User</title><rect x="25.455" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="28.955" y1="166.141" x2="28.955" y2="766.797" style="stroke:#B5BFE2;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="CLI" data-entity-uid="part2" id="part2-lifeline" data-source-line="6"><g><title>CourseAsCode CLI</title><rect x="440.909" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="444.409" y1="166.141" x2="444.409" y2="766.797" style="stroke:#B5BFE2;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Deployer" data-entity-uid="part3" id="part3-lifeline" data-source-line="7"><g><title>IDeployer</title><rect x="709.935" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="713.435" y1="166.141" x2="713.435" y2="766.797" style="stroke:#B5BFE2;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Restorer" data-entity-uid="part4" id="part4-lifeline" data-source-line="8"><g><title>IMoodleCourseRestorer</title><rect x="1065.085" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="1068.585" y1="166.141" x2="1068.585" y2="766.797" style="stroke:#B5BFE2;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Runner" data-entity-uid="part5" id="part5-lifeline" data-source-line="9"><g><title>IProcessRunner</title><rect x="1585.923" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="1589.423" y1="166.141" x2="1589.423" y2="766.797" style="stroke:#B5BFE2;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Docker" data-entity-uid="part6" id="part6-lifeline" data-source-line="10"><g><title>Docker Daemon</title><rect x="1765.148" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="1768.648" y1="166.141" x2="1768.648" y2="766.797" style="stroke:#B5BFE2;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant-lifeline" data-qualified-name="Moodle" data-entity-uid="part7" id="part7-lifeline" data-source-line="11"><g><title>Moodle Container</title><rect x="2024.773" y="166.141" width="8" height="600.656" fill="#000" fill-opacity="0"/><line x1="2028.273" y1="166.141" x2="2028.273" y2="766.797" style="stroke:#B5BFE2;stroke-width:0.5;stroke-dasharray:5,5;"/></g></g><g class="participant participant-head" data-qualified-name="User" data-entity-uid="part1" id="part1-head" data-source-line="5"><text x="10" y="162.839" fill="#C6D0F5" font-size="14" textLength="31.91">User</text><ellipse cx="28.955" cy="98.344" rx="8" ry="8" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;"/><path d="M28.955,106.344 L28.955,133.344 M15.955,114.344 L41.955,114.344 M28.955,133.344 L15.955,148.344 M28.955,133.344 L41.955,148.344" style="stroke:#BABBF1;stroke-width:0.5;" fill="none"/></g><g class="participant participant-head" data-qualified-name="CLI" data-entity-uid="part2" id="part2-head" data-source-line="6"><rect x="373.537" y="134.844" width="141.743" height="30.297" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="380.537" y="154.839" fill="#C6D0F5" font-size="14" textLength="127.743">CourseAsCode CLI</text></g><g class="participant participant-head" data-qualified-name="Deployer" data-entity-uid="part3" id="part3-head" data-source-line="7"><rect x="643.978" y="118.547" width="138.913" height="46.594" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="679.675" y="138.542" fill="#C6D0F5" font-size="14" textLength="67.519">IDeployer</text><text x="650.978" y="154.839" fill="#C6D0F5" font-size="14" textLength="124.913">(MoodleDeployer)</text></g><g class="participant participant-head" data-qualified-name="Restorer" data-entity-uid="part4" id="part4-head" data-source-line="8"><rect x="977.233" y="118.547" width="182.704" height="46.594" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="986.875" y="138.542" fill="#C6D0F5" font-size="14" textLength="163.42">IMoodleCourseRestorer</text><text x="984.233" y="154.839" fill="#C6D0F5" font-size="14" textLength="168.704">(MoodlePhpCliUploader)</text></g><g class="participant participant-head" data-qualified-name="Runner" data-entity-uid="part5" id="part5-head" data-source-line="9"><rect x="1528.169" y="134.844" width="122.507" height="30.297" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1535.169" y="154.839" fill="#C6D0F5" font-size="14" textLength="108.507">IProcessRunner</text></g><g class="participant participant-head" data-qualified-name="Docker" data-entity-uid="part6" id="part6-head" data-source-line="10"><rect x="1705.139" y="134.844" width="127.019" height="30.297" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1712.139" y="154.839" fill="#C6D0F5" font-size="14" textLength="113.019">Docker Daemon</text></g><g class="participant participant-head" data-qualified-name="Moodle" data-entity-uid="part7" id="part7-head" data-source-line="11"><rect x="1959.542" y="118.547" width="137.464" height="46.594" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1966.542" y="138.542" fill="#C6D0F5" font-size="14" textLength="123.464">Moodle Container</text><text x="1996.028" y="154.839" fill="#C6D0F5" font-size="14" textLength="64.49">(PHP CLI)</text></g><g class="participant participant-tail" data-qualified-name="User" data-entity-uid="part1" id="part1-tail" data-source-line="5"><text x="10" y="779.792" fill="#C6D0F5" font-size="14" textLength="31.91">User</text><ellipse cx="28.955" cy="791.594" rx="8" ry="8" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;"/><path d="M28.955,799.594 L28.955,826.594 M15.955,807.594 L41.955,807.594 M28.955,826.594 L15.955,841.594 M28.955,826.594 L41.955,841.594" style="stroke:#BABBF1;stroke-width:0.5;" fill="none"/></g><g class="participant participant-tail" data-qualified-name="CLI" data-entity-uid="part2" id="part2-tail" data-source-line="6"><rect x="373.537" y="766.797" width="141.743" height="30.297" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="380.537" y="786.792" fill="#C6D0F5" font-size="14" textLength="127.743">CourseAsCode CLI</text></g><g class="participant participant-tail" data-qualified-name="Deployer" data-entity-uid="part3" id="part3-tail" data-source-line="7"><rect x="643.978" y="766.797" width="138.913" height="46.594" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="679.675" y="786.792" fill="#C6D0F5" font-size="14" textLength="67.519">IDeployer</text><text x="650.978" y="803.089" fill="#C6D0F5" font-size="14" textLength="124.913">(MoodleDeployer)</text></g><g class="participant participant-tail" data-qualified-name="Restorer" data-entity-uid="part4" id="part4-tail" data-source-line="8"><rect x="977.233" y="766.797" width="182.704" height="46.594" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="986.875" y="786.792" fill="#C6D0F5" font-size="14" textLength="163.42">IMoodleCourseRestorer</text><text x="984.233" y="803.089" fill="#C6D0F5" font-size="14" textLength="168.704">(MoodlePhpCliUploader)</text></g><g class="participant participant-tail" data-qualified-name="Runner" data-entity-uid="part5" id="part5-tail" data-source-line="9"><rect x="1528.169" y="766.797" width="122.507" height="30.297" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1535.169" y="786.792" fill="#C6D0F5" font-size="14" textLength="108.507">IProcessRunner</text></g><g class="participant participant-tail" data-qualified-name="Docker" data-entity-uid="part6" id="part6-tail" data-source-line="10"><rect x="1705.139" y="766.797" width="127.019" height="30.297" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1712.139" y="786.792" fill="#C6D0F5" font-size="14" textLength="113.019">Docker Daemon</text></g><g class="participant participant-tail" data-qualified-name="Moodle" data-entity-uid="part7" id="part7-tail" data-source-line="11"><rect x="1959.542" y="766.797" width="137.464" height="46.594" fill="#292C3C" style="stroke:#BABBF1;stroke-width:0.5;" rx="7.5" ry="7.5"/><text x="1966.542" y="786.792" fill="#C6D0F5" font-size="14" textLength="123.464">Moodle Container</text><text x="1996.028" y="803.089" fill="#C6D0F5" font-size="14" textLength="64.49">(PHP CLI)</text></g><g class="message" data-entity-1="part1" data-entity-2="part2" id="msg1" data-source-line="13"><polygon points="432.409,191.273,442.409,195.273,432.409,199.273,436.409,195.273" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="28.955" y1="195.273" x2="438.409" y2="195.273" style="stroke:#B5BFE2;stroke-width:1;"/><text x="35.955" y="190.208" fill="#C6D0F5" font-size="13" textLength="214.392">CourseAsCode -i ... -o ... --upload</text></g><g class="message" data-entity-1="part2" data-entity-2="part3" id="msg2" data-source-line="14"><polygon points="701.435,220.406,711.435,224.406,701.435,228.406,705.435,224.406" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="444.409" y1="224.406" x2="707.435" y2="224.406" style="stroke:#B5BFE2;stroke-width:1;"/><text x="451.409" y="219.34" fill="#C6D0F5" font-size="13" textLength="245.026">DeployAsync(mbzPath, deployConfig)</text></g><g class="message" data-entity-1="part3" data-entity-2="part4" id="msg3" data-source-line="15"><polygon points="1056.585,249.539,1066.585,253.539,1056.585,257.539,1060.585,253.539" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="713.435" y1="253.539" x2="1062.585" y2="253.539" style="stroke:#B5BFE2;stroke-width:1;"/><text x="720.435" y="248.473" fill="#C6D0F5" font-size="13" textLength="279.157">RestoreCourseAsync(mbzPath, categoryId)</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg4" data-source-line="17"><polygon points="1577.423,278.672,1587.423,282.672,1577.423,286.672,1581.423,282.672" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="282.672" x2="1583.423" y2="282.672" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1075.585" y="277.606" fill="#C6D0F5" font-size="13" textLength="276.187">docker inspect / docker ps (find container)</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg5" data-source-line="18"><polygon points="1756.648,307.805,1766.648,311.805,1756.648,315.805,1760.648,311.805" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="311.805" x2="1762.648" y2="311.805" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1596.423" y="306.739" fill="#C6D0F5" font-size="13" textLength="149.913">inspect container state</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg6" data-source-line="19"><polygon points="1079.585,336.938,1069.585,340.938,1079.585,344.938,1075.585,340.938" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="340.938" x2="1767.648" y2="340.938" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="335.872" fill="#C6D0F5" font-size="13" textLength="99.95">containerName</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg7" data-source-line="21"><polygon points="1577.423,366.07,1587.423,370.07,1577.423,374.07,1581.423,370.07" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="370.07" x2="1583.423" y2="370.07" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1075.585" y="365.004" fill="#C6D0F5" font-size="13" textLength="463.176">docker cp &lt;mbzPath&gt; &lt;container&gt;:/tmp/moodle_restore_&lt;guid&gt;.mbz</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg8" data-source-line="22"><polygon points="1756.648,395.203,1766.648,399.203,1756.648,403.203,1760.648,399.203" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="399.203" x2="1762.648" y2="399.203" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1596.423" y="394.137" fill="#C6D0F5" font-size="13" textLength="137.89">copy file to container</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg9" data-source-line="23"><polygon points="1079.585,424.336,1069.585,428.336,1079.585,432.336,1075.585,428.336" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="428.336" x2="1767.648" y2="428.336" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="423.27" fill="#C6D0F5" font-size="13" textLength="50.851">success</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg10" data-source-line="25"><polygon points="1577.423,453.469,1587.423,457.469,1577.423,461.469,1581.423,457.469" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="457.469" x2="1583.423" y2="457.469" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1075.585" y="452.403" fill="#C6D0F5" font-size="13" textLength="328.986">docker exec &lt;container&gt; php restore_backup.php</text><text x="1408.704" y="452.403" fill="#C6D0F5" font-size="13" textLength="43.088" text-decoration="line-through">file=...</text><text x="1455.924" y="452.403" fill="#C6D0F5" font-size="13" textLength="88.48">categoryid=1</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg11" data-source-line="26"><polygon points="1756.648,482.602,1766.648,486.602,1756.648,490.602,1760.648,486.602" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="486.602" x2="1762.648" y2="486.602" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1596.423" y="481.536" fill="#C6D0F5" font-size="13" textLength="155.226">run restore_backup.php</text></g><g class="message" data-entity-1="part6" data-entity-2="part7" id="msg12" data-source-line="27"><polygon points="2016.273,511.734,2026.273,515.734,2016.273,519.734,2020.273,515.734" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1768.648" y1="515.734" x2="2022.273" y2="515.734" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1775.648" y="510.668" fill="#C6D0F5" font-size="13" textLength="102.813">execute restore</text></g><g class="message" data-entity-1="part7" data-entity-2="part6" id="msg13" data-source-line="28"><polygon points="1779.648,540.867,1769.648,544.867,1779.648,548.867,1775.648,544.867" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1773.648" y1="544.867" x2="2027.273" y2="544.867" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="1785.648" y="539.801" fill="#C6D0F5" font-size="13" textLength="235.625">"Course id 33 restored successfully"</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg14" data-source-line="29"><polygon points="1079.585,570,1069.585,574,1079.585,578,1075.585,574" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="574" x2="1767.648" y2="574" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="568.934" fill="#C6D0F5" font-size="13" textLength="126.344">stdout / exit code 0</text></g><g class="message" data-entity-1="part4" data-entity-2="part5" id="msg15" data-source-line="31"><polygon points="1577.423,599.133,1587.423,603.133,1577.423,607.133,1581.423,603.133" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1068.585" y1="603.133" x2="1583.423" y2="603.133" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1075.585" y="598.067" fill="#C6D0F5" font-size="13" textLength="496.837">docker exec &lt;container&gt; rm -f /tmp/moodle_restore_&lt;guid&gt;.mbz (cleanup)</text></g><g class="message" data-entity-1="part5" data-entity-2="part6" id="msg16" data-source-line="32"><polygon points="1756.648,628.266,1766.648,632.266,1756.648,636.266,1760.648,632.266" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1589.423" y1="632.266" x2="1762.648" y2="632.266" style="stroke:#B5BFE2;stroke-width:1;"/><text x="1596.423" y="627.2" fill="#C6D0F5" font-size="13" textLength="111.725">remove temp file</text></g><g class="message" data-entity-1="part6" data-entity-2="part4" id="msg17" data-source-line="33"><polygon points="1079.585,657.398,1069.585,661.398,1079.585,665.398,1075.585,661.398" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="1073.585" y1="661.398" x2="1767.648" y2="661.398" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="1085.585" y="656.333" fill="#C6D0F5" font-size="13" textLength="49.207">deleted</text></g><g class="message" data-entity-1="part4" data-entity-2="part3" id="msg18" data-source-line="35"><polygon points="724.435,686.531,714.435,690.531,724.435,694.531,720.435,690.531" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="718.435" y1="690.531" x2="1067.585" y2="690.531" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="730.435" y="685.465" fill="#C6D0F5" font-size="13" textLength="331.151">MoodleRestoreResult(Success=true, CourseId=33)</text></g><g class="message" data-entity-1="part3" data-entity-2="part2" id="msg19" data-source-line="36"><polygon points="455.409,715.664,445.409,719.664,455.409,723.664,451.409,719.664" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="449.409" y1="719.664" x2="712.435" y2="719.664" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="461.409" y="714.598" fill="#C6D0F5" font-size="13" textLength="137.935">MoodleRestoreResult</text></g><g class="message" data-entity-1="part2" data-entity-2="part1" id="msg20" data-source-line="37"><polygon points="39.955,744.797,29.955,748.797,39.955,752.797,35.955,748.797" fill="#B5BFE2" style="stroke:#B5BFE2;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="33.955" y1="748.797" x2="443.409" y2="748.797" style="stroke:#B5BFE2;stroke-width:1;stroke-dasharray:2,2;"/><text x="45.955" y="743.731" fill="#C6D0F5" font-size="13" textLength="391.454">"Moodle course restore succeeded! Restored Course ID: 33"</text></g><?plantuml-src bLJBRjim4BphApO-sK0a9V1DY0sazg56cq98aLi1Wo7N5c699FX8xNvzAL5qf40Dq1EfvSpkx4itND3QCOJAMcMAFDVaTtRajdAlpg2cKbWKDgEooP_ugIAy_gR96rgJDoScgTahrzHvGun5dTiA6pGv9LOfHoaN-K4JfJ1hGOavSQ689WryaUUICCR54Uxl1lQIQCifLqJOmNj2g9KQNhoSHBqZOBQHJXjyD1lfzM--xsP0J7kEKRijgbfUKFyIyoSfMOtHiEW8yUi3Aq13Y6SqNi70GrcfJSrVF96mw2U2FlWfjQHepBCJ0dK0TjSnR2lf2JLi2JPI15cTPOmAmM7ZcqAuwFIKNyisvI0Xl2T9Mof8r-r30QCgfHooB8DKXYDrNGg91xRuM8gYlpsQYw3pvlLFIMnr2wmp-kW7Vbma4TmIO-v5lCMW8xwV2pnAVTcnHP94IaVlAb802rNWmYYa5l9eK0Rc1ouOq9Zv8WcSJdK7AgwqAmYCzH6JlhRfIESLz8Cq-AaQgk2XJs4D3rVUkiXje_AcA_bU1_x-uUWuMsSUFo6GIdM10_STjF9TmBG-u_V7Zysdol2CTAW8LAKWAdabzEHKrfhIj0sw2XsFJU1iTJ-XKJinuUAgSTtFMD45TnOZEEbdCntuwXSKE8FbCW9PJEtWwleo-qVsbadN3W2UUTjGFxbt_rSAtK1wWCzR17DQ8n5EJKsJzfluvZk5ZUfwDYsKOOqMsL3RQ8z2LVf7VxZQpd-6_5TMExpjrtF7LilbSAVYzauu2Dlg0UsQ5zU_0Wt5xjCCLKQ6x2RAPNqis6qBtv3PNm00?></g></svg></div></div>
+
+<hr />
+<h2 id="2-component-design-interfaces">2. Component Design &amp; Interfaces</h2>
+<p>The deployment subsystem follows clean architecture and dependency injection principles:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>CourseAsCode.Uploader/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── IDeployer.cs               # High-level deployment facade
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── MoodleDeployer.cs          # Implementation binding CLI configuration to the restorer
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── DeployConfig.cs            # Deployment options (target container, category ID)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── IMoodleCourseRestorer.cs   # Core course restore interface
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── MoodlePhpCliUploader.cs    # Moodle PHP CLI restore engine
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── MoodlePhpCliOptions.cs     # Configuration options (timeouts, paths, execution mode)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── MoodleRestoreResult.cs     # Immutable restore outcome record
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── IProcessRunner.cs          # Abstraction over system process execution
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>└── ProcessRunner.cs           # Implementation wrapping System.Diagnostics.Process
+</span></code></pre></div>
+<h3 id="ideployer-deployconfig"><code>IDeployer</code> &amp; <code>DeployConfig</code></h3>
+<p>The public entry point consumed by <code>CourseAsCode.cs</code>:
+* <strong><code>IDeployer</code></strong>: Defines <code>DeployAsync(string mbzFilePath, DeployConfig config, CancellationToken cancellationToken)</code>.
+* <strong><code>DeployConfig</code></strong>:
+  * <code>Target</code>: Name or ID of the Docker container. If <code>null</code> or empty, automatic container discovery is activated.
+  * <code>CategoryId</code>: Moodle course category to restore into (default: <code>1</code> for <em>Miscellaneous</em>).</p>
+<h3 id="imoodlecourserestorer-moodlephpcliuploader"><code>IMoodleCourseRestorer</code> &amp; <code>MoodlePhpCliUploader</code></h3>
+<p>Executes the lower-level restore protocol:
+* Validates that the input <code>.mbz</code> file exists locally.
+* Determines whether to run via <strong>Docker</strong> (<code>MoodleExecutionMode.Docker</code>) or <strong>Local Process</strong> (<code>MoodleExecutionMode.LocalProcess</code>).
+* Resolves the target container name if in Docker mode.
+* Manages temporary file lifecycle in the container.
+* Parses stdout/stderr and extracts the resulting course ID.</p>
+<h3 id="iprocessrunner-processrunner"><code>IProcessRunner</code> &amp; <code>ProcessRunner</code></h3>
+<p>Decouples operating system process execution from business logic:
+* Wraps <code>System.Diagnostics.Process</code> with asynchronous execution, timeout tracking, and <code>CancellationToken</code> support.
+* Enables fast, deterministic unit testing without requiring Docker or Moodle via <code>MockProcessRunner</code>.</p>
+<h3 id="moodlerestoreresult"><code>MoodleRestoreResult</code></h3>
+<p>Immutable result record returning:
+* <code>Success</code> (<code>bool</code>): Whether the restoration completed without error.
+* <code>CourseId</code> (<code>int?</code>): The numerical ID of the newly restored course in Moodle.
+* <code>ExitCode</code> (<code>int</code>): Process exit code from <code>docker exec</code> or <code>php</code>.
+* <code>StandardOutput</code> (<code>string</code>): Raw stdout from the CLI restore script.
+* <code>StandardError</code> (<code>string</code>): Raw stderr from the process.
+* <code>ErrorMessage</code> (<code>string?</code>): Detailed error description if the operation failed.</p>
+<hr />
+<h2 id="3-container-discovery-mechanism-resolvecontainernameasync">3. Container Discovery Mechanism (<code>ResolveContainerNameAsync</code>)</h2>
+<p>When using <code>--upload</code> or omitting an explicit container target, <code>MoodlePhpCliUploader</code> resolves the active Moodle container dynamically:</p>
+<ol>
+<li><strong>Direct Inspection:</strong><br />
+   Queries <code>docker inspect -f "{{.State.Running}}" &lt;configuredName&gt;</code>. If the container exists and reports <code>true</code>, it is used directly.</li>
+<li><strong>Dynamic Filtering:</strong><br />
+   If the default container name is not running, it runs:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>ps<span class="w"> </span>--filter<span class="w"> </span><span class="s2">"name=moodle"</span><span class="w"> </span>--format<span class="w"> </span><span class="s2">"{{.Names}}"</span>
+</span></code></pre></div>
+   It iterates over the returned active containers, picking the first container containing <code>"moodle"</code> while explicitly skipping database containers (e.g., containers matching <code>"mariadb"</code> or <code>"mysql"</code>).</li>
+<li><strong>Fallback / Error:</strong><br />
+   If no running Moodle container is found, it raises an informative <code>InvalidOperationException</code> advising the user to check <code>docker ps</code> or verify that the local Moodle container is running.</li>
+</ol>
+<hr />
+<h2 id="4-execution-protocol-step-by-step">4. Execution Protocol Step-by-Step</h2>
+<p>In <strong>Docker Mode</strong> (default):</p>
+<ol>
+<li><strong>Validation:</strong> Checks local <code>.mbz</code> file existence and non-zero length.</li>
+<li><strong>Container Discovery:</strong> Resolves target container (e.g. <code>course-as-code-moodle-1</code>).</li>
+<li><strong>File Copy:</strong> Copies the <code>.mbz</code> into the container's temporary directory:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>cp<span class="w"> </span><span class="s2">"/path/to/backup.mbz"</span><span class="w"> </span><span class="s2">"course-as-code-moodle-1:/tmp/moodle_restore_&lt;guid&gt;.mbz"</span>
+</span></code></pre></div></li>
+<li><strong>Execution:</strong> Executes Moodle's native restore script inside the container:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>course-as-code-moodle-1<span class="w"> </span>php<span class="w"> </span>/opt/bitnami/moodle/admin/cli/restore_backup.php<span class="w"> </span>--file<span class="o">=</span>/tmp/moodle_restore_&lt;guid&gt;.mbz<span class="w"> </span>--categoryid<span class="o">=</span><span class="m">1</span>
+</span></code></pre></div></li>
+<li><strong>Output Extraction:</strong> Evaluates process output. On success, Moodle emits:
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>--&gt;Course id 33 restored successfully
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>== Restoring finished ==
+</span></code></pre></div>
+   A regex (<code>Course id (\d+) restored successfully</code>) extracts <code>CourseId = 33</code>.</li>
+<li><strong>Guaranteed Cleanup:</strong> A <code>finally</code> block executes:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>course-as-code-moodle-1<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/tmp/moodle_restore_&lt;guid&gt;.mbz
+</span></code></pre></div>
+   ensuring no residual <code>.mbz</code> files consume container storage.</li>
+</ol>
+<hr />
+<h2 id="5-architectural-decision-native-php-cli-vs-browser-ui-automation">5. Architectural Decision: Native PHP CLI vs. Browser UI Automation</h2>
+<p>Earlier iterations evaluated browser automation using <strong>Microsoft Playwright</strong> to simulate user login and wizard progression through the Moodle web UI. That approach was deprecated and removed in favor of Moodle's native CLI tool:</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Browser Automation (Playwright)</th>
+<th>Native PHP CLI (<code>restore_backup.php</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Speed</strong></td>
+<td>20–60+ seconds (browser launch, page rendering, animations)</td>
+<td><strong>1–3 seconds</strong> (direct PHP execution)</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Brittle; breaks with theme updates, DOM changes, or UI layout shifts</td>
+<td><strong>Rock-solid</strong>; official, version-stable administration script</td>
+</tr>
+<tr>
+<td><strong>Dependencies</strong></td>
+<td>Requires Node.js, Chromium binaries (~300MB), and Playwright driver</td>
+<td><strong>Zero extra dependencies</strong>; uses already existing Docker CLI</td>
+</tr>
+<tr>
+<td><strong>Credentials</strong></td>
+<td>Requires hardcoded or configured admin username &amp; password</td>
+<td><strong>No credentials needed</strong>; runs with container-level administrator permissions</td>
+</tr>
+<tr>
+<td><strong>Execution Mode</strong></td>
+<td>Asynchronous in Moodle UI; requires polling for progress bars</td>
+<td><strong>Synchronous</strong>; reports exit code and course ID immediately</td>
+</tr>
+</tbody>
+</table>
+<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale=''><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2026-12-28'><span class='material-icons' data-icon='doc_created'></span><time datetime='2026-12-28T16:34:22+00:00'>2026-12-28</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-12-28'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-12-28T16:34:22+00:00'>2026-12-28</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='kinzl' data-tippy-content data-tippy-raw='<a href="mailto:kinzl.emil@eclipso.at">kinzl</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='kinzl.emil@eclipso.at' /></div></div></div></div></div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Writer/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Writer">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Writer
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Activities/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Created by Davimalu, lkalchhauser, david051202, if24b270 and xSulo for InnoLab 1-3
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/if24b267/course-as-code/" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.top", "navigation.tabs", "navigation.expand", "navigation.indexes", "navigation.path", "search.suggest", "search.highlight", "navigation.footer", "toc.follow", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/mkdocs_puml/puml.js"></script>
+      
+        <script src="https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
+      
+        <script src="../../assets/mkdocs_puml/interaction.js"></script>
+      
+        <script src="../../assets/document_dates/tippy/popper.min.js"></script>
+      
+        <script src="../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../assets/document_dates/core/avatar.js"></script>
+      
+        <script src="../../assets/document_dates/core/md5.min.js"></script>
+      
+        <script src="../../assets/document_dates/core/default.config.js"></script>
+      
+        <script src="../../assets/document_dates/core/utils.js"></script>
+      
+        <script src="../../assets/document_dates/core/core.js"></script>
+      
+    
+  </body>
+</html>
