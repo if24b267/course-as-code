@@ -74,8 +74,10 @@ nav:
       - Moodle Environment Setup: Usage/Moodle_Environment_Setup.md
       - Course As Code Setup: Usage/Course_As_Code_Setup.md
       - Creating a Course: Usage/Creating_A_Course.md
+      - Cascading YAML Defaults: Usage/Cascading_Defaults.md
       - Exporting a Course: Usage/Exporting_A_Course.md
       - Importing a Course: Usage/Importing_A_Course.md
+      - End-to-End Testing (E2E): Usage/Local_End_to_End_Test.md
   - Architecture:
       - Overview: Architecture/index.md
       - Readers: Architecture/Readers.md
@@ -85,6 +87,7 @@ nav:
         - Course-specific Concepts: Architecture/DataModel/Course_Nomenclature.md
         - User-specific Concepts: Architecture/DataModel/User_Nomenclature.md
       - Writer: Architecture/Writer.md
+      - Uploader & Deployment: Architecture/Uploader.md
   - Activities:
       - Overview: Activities/index.md
       - Assignment:
@@ -120,16 +123,25 @@ nav:
   - Moodle Backup File (.mbz):
       - Overview: MoodleBackupFile/index.md
       - Base Structure: MoodleBackupFile/Base_Structure.md
-      - Activites:
+      - Activities:
         - Assignment: MoodleBackupFile/Activities/Assignment.md
+        - Choice: MoodleBackupFile/Activities/Choice.md
+        - Feedback: MoodleBackupFile/Activities/Feedback.md
+        - File (Resource): MoodleBackupFile/Activities/File.md
+        - Folder: MoodleBackupFile/Activities/Folder.md
         - Forum: MoodleBackupFile/Activities/Forum.md
+        - Label (Text & Media Area): MoodleBackupFile/Activities/Label.md
+        - Page: MoodleBackupFile/Activities/Page.md
         - Quiz: MoodleBackupFile/Activities/Quiz.md
+        - URL: MoodleBackupFile/Activities/URL.md
+        - Wiki: MoodleBackupFile/Activities/Wiki.md
       - QuestionTypes:
         - CodeRunner: MoodleBackupFile/QuestionTypes/CodeRunner.md
         - Dropdown: MoodleBackupFile/QuestionTypes/Dropdown.md
         - Matching: MoodleBackupFile/QuestionTypes/DragAndDropText.md
   - Development:
       - Overview: Development/index.md
+      - Platform, Uploader & Tooling Updates: Development/Platform_and_Tooling_Updates.md
       - Writing Reader Tests: Development/Writing_Reader_Tests.md
       - Roadmap: Development/Roadmap.md
       - Known Issues: Development/Known_Issues.md

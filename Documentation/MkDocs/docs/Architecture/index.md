@@ -1,10 +1,11 @@
 In this section, we explain the basic architecture of **Course As Code**: 
 
-Course as Code is a modular application that, broadly speaking, consists of three main components:
+Course as Code is a modular application that, broadly speaking, consists of four main components:
 
 - A Reader component that reads text files and stores the information in an internal data model
 - An internal data model that uses classes to represent a Moodle course along with all its supported components
 - A Writer component that subsequently writes the information stored in the internal data model into the .xml files required by Moodle
+- An Uploader / Deployer component that automatically restores the generated .mbz backup into a running Moodle instance
 
 <hr>
 
@@ -38,3 +39,4 @@ More detailed information on the individual components can be found on the follo
 * [Readers](./Readers.md)
 * [Internal Data Model](./DataModel/index.md)
 * [Writer](./Writer.md)
+* [Uploader & Deployment](./Uploader.md)

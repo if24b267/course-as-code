@@ -1,9 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
-
 namespace CourseAsCode.Uploader.Tests;
 
 [TestFixture]
@@ -145,7 +139,7 @@ public class MoodlePhpCliUploaderTests
 
     private sealed class MockProcessRunner : IProcessRunner
     {
-        public sealed record ExecutedCommand(string Executable, string Arguments);
+        public sealed record ExecutedCommand(string Arguments);
 
         private readonly List<(string Executable, string ArgSubstring, ProcessExecutionResult Result)> _responses = new();
         public List<ExecutedCommand> ExecutedCommands { get; } = new();
@@ -161,7 +155,7 @@ public class MoodlePhpCliUploaderTests
             int timeoutSeconds = 300,
             CancellationToken cancellationToken = default)
         {
-            ExecutedCommands.Add(new ExecutedCommand(executable, arguments));
+            ExecutedCommands.Add(new ExecutedCommand(arguments));
 
             foreach (var (expectedExe, argSubstring, result) in _responses)
             {
